@@ -66,3 +66,6 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: 'chore: auto-fix'
+          # composer install runs the boost sync hook, which can rewrite AGENTS.md.
+          # Commit only the PHP files that Rector and Pint change.
+          file_pattern: '*.php'

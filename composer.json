@@ -2,6 +2,7 @@
   "name": "sandermuller/solana-pubkey",
   "description": "Tiny, framework-agnostic PHP library for Solana public keys and Ed25519 signature verification.",
   "license": "MIT",
+  "type": "library",
   "keywords": ["solana", "ed25519", "pubkey", "base58", "siws", "signature"],
   "authors": [
     {
@@ -28,7 +29,8 @@
     "phpstan/phpstan-phpunit": "^2.0",
     "phpstan/phpstan-strict-rules": "^2.0",
     "rector/rector": "^2.9",
-    "sandermuller/package-boost": "^0.15.0",
+    "sandermuller/boost-skills": "^2.27.0",
+    "sandermuller/package-boost-php": "^1.0",
     "spaze/phpstan-disallowed-calls": "^4.10",
     "stolt/php-lean": "^0.9.3",
     "symplify/phpstan-rules": "^14.19",
@@ -46,6 +48,12 @@
     }
   },
   "scripts": {
+    "post-install-cmd": [
+      "SanderMuller\\PackageBoostPhp\\Scripts\\AutoSync::run"
+    ],
+    "post-update-cmd": [
+      "SanderMuller\\PackageBoostPhp\\Scripts\\AutoSync::run"
+    ],
     "phpstan": "vendor/bin/phpstan analyse --memory-limit=2G",
     "phpstan-simplified": "vendor/bin/phpstan analyse --memory-limit=2G --error-format symplify",
     "phpstan-clear-cache": "vendor/bin/phpstan clear-result-cache",
