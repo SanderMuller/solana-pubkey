@@ -8,6 +8,19 @@ includes:
 parameters:
     tmpDir: .cache/phpstan
 
+    # symplify/phpstan-rules turns these rule sets on by default.
+    symplify:
+        naming: false
+        complexity: false
+        configurable: false
+        static: false
+        modern: false
+        symfony: false
+        symfonyConfig: false
+        doctrine: false
+        collections: false
+        phpunit: false
+
     paths:
         - src
 
