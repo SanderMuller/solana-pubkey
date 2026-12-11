@@ -2,18 +2,22 @@
 
 use Rector\Caching\ValueObject\Storage\FileCacheStorage;
 use Rector\CodeQuality\Rector\ClassMethod\InlineArrayReturnAssignRector;
+use Rector\CodeQuality\Rector\If_\ExplicitNullableObjectInstanceRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUselessParamTagRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUselessReturnTagRector;
-use Rector\Php81\Rector\FuncCall\NullToStrictStringFuncCallArgRector;
+use Rector\Php80\Rector\Ternary\TernaryToNullsafeCoalesceRector;
 use Rector\Privatization\Rector\ClassMethod\PrivatizeFinalClassMethodRector;
 use Rector\TypeDeclaration\Rector\ArrowFunction\AddArrowFunctionReturnTypeRector;
+
+// Rector stops when the container cache directory does not exist.
+@mkdir(__DIR__ . '/.cache/phpstan', 0777, true);
 
 return RectorConfig::configure()
     ->withCache(
         cacheDirectory: './.cache/rector',
         cacheClass: FileCacheStorage::class,
-        containerCacheDirectory: './.cache/rectorContainer',
+        containerCacheDirectory: './.cache/phpstan',
     )
     ->withPaths([
         __DIR__ . '/src',
@@ -21,11 +25,12 @@ return RectorConfig::configure()
     ])
     ->withSkip([
         AddArrowFunctionReturnTypeRector::class,
+        ExplicitNullableObjectInstanceRector::class,
         InlineArrayReturnAssignRector::class,
-        NullToStrictStringFuncCallArgRector::class,
         PrivatizeFinalClassMethodRector::class,
         RemoveUselessParamTagRector::class,
         RemoveUselessReturnTagRector::class,
+        TernaryToNullsafeCoalesceRector::class,
     ])
     ->withPreparedSets(
         deadCode: true,
@@ -34,8 +39,6 @@ return RectorConfig::configure()
         typeDeclarations: true,
         typeDeclarationDocblocks: true,
         privatization: true,
-        instanceOf: true,
-        earlyReturn: true,
         rectorPreset: true,
         phpunitCodeQuality: true,
     )

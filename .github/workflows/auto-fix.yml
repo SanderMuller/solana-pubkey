@@ -39,7 +39,7 @@ jobs:
         with:
           path: |
             .cache/rector/
-            .cache/rectorContainer/
+            .cache/phpstan/
           key: rector-cache-${{ hashFiles('rector.php') }}
           restore-keys: rector-cache-
 
@@ -51,7 +51,7 @@ jobs:
           restore-keys: pint-cache-
 
       - name: Ensure Rector cache directories exist
-        run: mkdir -p .cache/rector .cache/rectorContainer
+        run: mkdir -p .cache/rector .cache/phpstan
 
       - name: Run Rector
         run: vendor/bin/rector process --no-diffs
