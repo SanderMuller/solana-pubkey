@@ -1,4 +1,4 @@
-name: "Update Changelog"
+name: update-changelog
 
 on:
   release:
@@ -13,9 +13,9 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
-          ref: main
+          ref: ${{ github.event.release.target_commitish }}
 
       # Inserts the entry as text. stefanzweifel/changelog-updater-action
       # rendered the whole file again, which added a blank line to every
@@ -30,6 +30,6 @@ jobs:
       - name: Commit updated CHANGELOG
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
-          branch: main
+          branch: ${{ github.event.release.target_commitish }}
           commit_message: Update CHANGELOG
           file_pattern: CHANGELOG.md
