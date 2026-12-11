@@ -30,7 +30,7 @@ jobs:
         uses: ramsey/composer-install@v4
 
       - name: Validate .gitattributes
-        run: vendor/bin/lean-package-validator validate
+        run: vendor/bin/php-lean lint
 
       - name: Validate Git archive contents
-        run: vendor/bin/lean-package-validator validate --validate-git-archive
+        run: vendor/bin/php-lean lint --validate-git-archive
