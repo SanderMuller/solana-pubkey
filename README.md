@@ -16,7 +16,7 @@ Built for [Sign-In With Solana](https://github.com/phantom/sign-in-with-solana) 
 composer require sandermuller/solana-pubkey
 ```
 
-Requires PHP **8.3+** and **ext-sodium**. No other runtime dependencies.
+Requires PHP **8.4+** and **ext-sodium**. No other runtime dependencies.
 
 ## Usage
 
