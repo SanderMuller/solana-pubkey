@@ -12,5 +12,3 @@ rules:
   artipacked:
     ignore:
       - update-changelog.yml
-      # auto-fix.yml pushes the Rector and Pint fixes with the same credential.
-      - auto-fix.yml
